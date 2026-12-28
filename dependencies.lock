@@ -1,0 +1,11 @@
+[ffmpeg]
+repository=https://github.com/raspberry-vanilla/android_external_ffmpeg.git
+revision=21e28d48b4764ced7620020daf6cc751b5eedb56
+path=external/ffmpeg
+patch=patches/ffmpeg/0001-static-libudev.patch
+
+[libudev-zero]
+repository=https://android.googlesource.com/platform/external/libudev-zero
+revision=0d432fda68b2db5d8c4e687c76a3035c334c1d55
+path=external/libudev-zero
+patch=patches/libudev-zero/0001-vendor-availability.patch

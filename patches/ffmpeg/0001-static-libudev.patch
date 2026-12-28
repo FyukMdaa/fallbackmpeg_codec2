@@ -1,0 +1,18 @@
+diff --git a/libavcodec/Android.bp b/libavcodec/Android.bp
+index 1da8bc9..ee23bc2 100644
+--- a/libavcodec/Android.bp
++++ b/libavcodec/Android.bp
+@@ -9,12 +9,12 @@ cc_library_shared {
+     defaults: ["ffmpeg_defaults"],
+     static_libs: [
+         "libdav1d",
++        "libudev-zero",
+     ],
+     shared_libs: [
+         "libavutil",
+         "libdrm",
+         "libswresample",
+-        "libudev-zero",
+         "libz",
+     ],
+     srcs: [

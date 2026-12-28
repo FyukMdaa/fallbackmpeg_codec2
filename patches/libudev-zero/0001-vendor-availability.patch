@@ -1,0 +1,15 @@
+diff --git a/Android.bp b/Android.bp
+index 47576a0..474f113 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -22,8 +22,10 @@ cc_genrule {
+ 
+ cc_library_static {
+     name: "libudev-zero",
++    vendor_available: true,
+     visibility: [
+         "//external/igt-gpu-tools",
++        "//external/ffmpeg/libavcodec",
+         "//vendor:__subpackages__",
+     ],
+     srcs: [

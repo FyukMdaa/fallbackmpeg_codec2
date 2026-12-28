@@ -66,3 +66,10 @@ prebuilt_etc {
     sub_dir: "seccomp_policy",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "media_codecs_ffmpeg_c2.xml",
+    src: "config/media_codecs_ffmpeg_c2.xml",
+    filename_from_src: true,
+    vendor: true,
+}
