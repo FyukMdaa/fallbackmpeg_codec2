@@ -20,44 +20,47 @@
 #include "C2FFMPEGComponentStore.h"
 
 #include <android-base/logging.h>
-#include <android/binder_manager.h>
-#include <android/binder_process.h>
-#include <codec2/aidl/ComponentStore.h>
+#include <binder/ProcessState.h>
+#include <codec2/hidl/1.2/ComponentStore.h>
+#include <hidl/HidlTransportSupport.h>
+#include <signal.h>
 #include <minijail.h>
 
-using namespace ::aidl::android::hardware::media::c2;
+using namespace ::android;
 
 // This is the absolute on-device path of the prebuilt_etc module
 // "android.hardware.media.c2-ffmpeg-default-seccomp_policy" in Android.bp.
 static constexpr char kBaseSeccompPolicyPath[] =
-        "/apex/com.android.hardware.media.c2.ffmpeg/etc/seccomp_policy/"
+        "/vendor/etc/seccomp_policy/"
         "android.hardware.media.c2-ffmpeg-default-seccomp_policy";
 
 // Additional seccomp permissions can be added in this file.
 static constexpr char kExtSeccompPolicyPath[] =
-        "/apex/com.android.hardware.media.c2.ffmpeg/etc/seccomp_policy/"
+        "/vendor/etc/seccomp_policy/"
         "android.hardware.media.c2-ffmpeg-extended-seccomp_policy";
 
 int main() {
-    LOG(DEBUG) << "android.hardware.media.c2-service-ffmpeg starting...";
+    using namespace ::android::hardware::media::c2::V1_2;
 
-    // Set up minijail to limit system calls.
+    LOG(DEBUG) << "FFmpeg Codec2 HIDL 1.2 starting";
+
     signal(SIGPIPE, SIG_IGN);
-    android::SetUpMinijail(kBaseSeccompPolicyPath, kExtSeccompPolicyPath);
+    android::SetUpMinijail(
+            kBaseSeccompPolicyPath,
+            kExtSeccompPolicyPath);
 
-    // Extra threads may be needed to handle a stacked IPC sequence that
-    // contains alternating binder and hwbinder calls. (See b/35283480.)
-    ABinderProcess_setThreadPoolMaxThreadCount(8);
-    ABinderProcess_startThreadPool();
+    ProcessState::self()->startThreadPool();
+    hardware::configureRpcThreadpool(8, true);
 
-    // Create IComponentStore service.
-    std::shared_ptr<IComponentStore> store = ndk::SharedRefBase::make<utils::ComponentStore>(
-            std::make_shared<android::C2FFMPEGComponentStore>());
+    sp<utils::ComponentStore> store =
+            sp<utils::ComponentStore>::make(
+                    std::make_shared<C2FFMPEGComponentStore>());
 
-    const std::string instance = std::string() + IComponentStore::descriptor + "/ffmpeg";
-    binder_status_t status = AServiceManager_addService(store->asBinder().get(), instance.c_str());
-    CHECK(status == STATUS_OK);
+    CHECK(store != nullptr);
+    CHECK_EQ(store->registerAsService("vendor-software"), OK);
 
-    ABinderProcess_joinThreadPool();
-    return EXIT_FAILURE;  // should not reach
+    LOG(INFO) << "FFmpeg Codec2 HIDL service registered";
+
+    hardware::joinRpcThreadpool();
+    return EXIT_FAILURE;
 }

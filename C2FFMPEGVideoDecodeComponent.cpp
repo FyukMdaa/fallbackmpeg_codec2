@@ -345,8 +345,37 @@ void C2FFMPEGVideoDecodeComponent::pushPendingWork(const std::unique_ptr<C2Work>
             work->worklets.front()->output.configUpdate = std::move(configUpdate);
         };
 
-        finish(mPendingWorkQueue.front().first, fillEmptyWorkWithConfigUpdate);
-        mPendingWorkQueue.pop_front();
+        if (!configUpdate.empty() &&
+            mPendingWorkQueue.size() < mIntf->getOutputDelay()) {
+            // Notify the client of the increased output delay
+            // without completing or discarding pending frames.
+            auto notifyDelay = [&configUpdate](
+                    const std::unique_ptr<C2Work>& cloned) {
+                cloned->worklets.front()->output.flags =
+                        C2FrameData::FLAG_INCOMPLETE;
+                cloned->worklets.front()->output.buffers.clear();
+                cloned->worklets.front()->output.configUpdate =
+                        std::move(configUpdate);
+                cloned->worklets.front()->output.ordinal =
+                        cloned->input.ordinal;
+                cloned->workletsProcessed = 1u;
+                cloned->result = C2_OK;
+            };
+
+            cloneAndSend(
+                    work->input.ordinal.frameIndex.peeku(),
+                    work, notifyDelay);
+
+            ALOGD("WorkQueue: expanded without dropping pending work");
+        } else {
+            // Preserve the bounded-queue fallback.
+            ALOGW("WorkQueue: dropping pending work at delay limit %u",
+                  mIntf->getOutputDelay());
+
+            finish(mPendingWorkQueue.front().first,
+                   fillEmptyWorkWithConfigUpdate);
+            mPendingWorkQueue.pop_front();
+        }
     }
 #if DEBUG_WORKQUEUE
     ALOGD("WorkQueue: push idx=%" PRIu64 ", ts=%" PRIu64,
@@ -419,6 +448,8 @@ void C2FFMPEGVideoDecodeComponent::onRelease() {
 
 c2_status_t C2FFMPEGVideoDecodeComponent::onFlush_sm() {
     ALOGD("onFlush_sm");
+    mPendingWorkQueue.clear();
+
     if (mCtx && avcodec_is_open(mCtx)) {
         // Make sure that the next buffer output does not still
         // depend on fragments from the last one decoded.

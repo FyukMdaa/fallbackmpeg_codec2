@@ -14,7 +14,8 @@
 # limitations under the License.
 #
 
-service vendor.media.c2.ffmpeg /apex/com.android.hardware.media.c2.ffmpeg/bin/hw/android.hardware.media.c2-service-ffmpeg
+service vendor.media.c2.ffmpeg /vendor/bin/hw/android.hardware.media.c2-service-ffmpeg
+    interface android.hardware.media.c2@1.2::IComponentStore vendor-software
     class hal
     user media
     group mediadrm drmrpc

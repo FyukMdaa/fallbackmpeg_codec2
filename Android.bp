@@ -7,6 +7,21 @@ cc_binary {
     name: "android.hardware.media.c2-service-ffmpeg",
     relative_install_path: "hw",
     vendor: true,
+    compile_multilib: "64",
+
+    init_rc: [
+        "android.hardware.media.c2-service-ffmpeg.rc",
+    ],
+
+    vintf_fragments: [
+        "android.hardware.media.c2-service-ffmpeg.xml",
+    ],
+
+    required: [
+        "android.hardware.media.c2-ffmpeg-default-seccomp_policy",
+        "android.hardware.media.c2-ffmpeg-extended-seccomp_policy",
+    ],
+
     srcs: [
         "C2FFMPEGAudioDecodeComponent.cpp",
         "C2FFMPEGAudioDecodeInterface.cpp",
@@ -16,68 +31,38 @@ cc_binary {
         "C2FFMPEGVideoDecodeInterface.cpp",
         "main.cpp",
     ],
+
     shared_libs: [
-        "android.hardware.media.c2-V1-ndk",
+        "android.hardware.media.c2@1.2",
         "libavcodec",
         "libavservices_minijail",
         "libavutil",
         "libbase",
-        "libbinder_ndk",
-        "libcodec2_aidl",
+        "libbinder",
+        "libcodec2_hidl@1.2",
         "libcodec2_hal_common",
         "libcodec2_soft_common",
         "libcodec2_vndk",
         "libffmpeg_utils",
+        "libhidlbase",
         "liblog",
         "libstagefright_foundation",
         "libswresample",
         "libswscale",
         "libutils",
     ],
-    installable: false,
 }
 
 prebuilt_etc {
     name: "android.hardware.media.c2-ffmpeg-default-seccomp_policy",
     src: ":android.hardware.media.c2-default-seccomp_policy",
     sub_dir: "seccomp_policy",
-    installable: false,
+    vendor: true,
 }
 
 prebuilt_etc {
     name: "android.hardware.media.c2-ffmpeg-extended-seccomp_policy",
     src: "android.hardware.media.c2-ffmpeg-extended-seccomp_policy",
     sub_dir: "seccomp_policy",
-    installable: false,
-}
-
-prebuilt_etc {
-    name: "android.hardware.media.c2-service-ffmpeg.rc",
-    src: "android.hardware.media.c2-service-ffmpeg.rc",
-    installable: false,
-}
-
-prebuilt_etc {
-    name: "android.hardware.media.c2-service-ffmpeg.xml",
-    src: "android.hardware.media.c2-service-ffmpeg.xml",
-    sub_dir: "vintf",
-    installable: false,
-}
-
-apex {
-    name: "com.android.hardware.media.c2.ffmpeg",
-    manifest: "apex_manifest.json",
-    file_contexts: "apex_file_contexts",
-    key: "com.android.hardware.key",
-    certificate: ":com.android.hardware.certificate",
-    updatable: false,
     vendor: true,
-    binaries: ["android.hardware.media.c2-service-ffmpeg"],
-
-    prebuilts: [
-        "android.hardware.media.c2-ffmpeg-default-seccomp_policy",
-        "android.hardware.media.c2-ffmpeg-extended-seccomp_policy",
-        "android.hardware.media.c2-service-ffmpeg.rc",
-        "android.hardware.media.c2-service-ffmpeg.xml",
-    ],
 }
