@@ -8,6 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from interface_codegen import generate_interface
+from device_policy import apply_policy, load_policy
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "config/codecs.json"
@@ -15,8 +16,8 @@ HEADER = ROOT / "generated/CodecRegistry.h"
 XML = ROOT / "config/media_codecs_ffmpeg_c2.xml"
 
 
-def load_registry():
-    data = json.loads(REGISTRY.read_text())
+def load_registry(path=REGISTRY):
+    data = json.loads(Path(path).read_text())
 
     if data["schemaVersion"] != 2:
         raise ValueError("Unsupported registry schema")
@@ -153,33 +154,63 @@ def generate_xml(codecs):
 
 def main():
     parser = argparse.ArgumentParser()
+
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--registry", type=Path, default=REGISTRY)
+    parser.add_argument("--policy", type=Path)
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument(
+        "--emit",
+        choices=("all", "headers", "xml"),
+        default="all",
+    )
+
     args = parser.parse_args()
 
-    codecs = load_registry()
+    if args.policy is not None and args.out_dir is None:
+        parser.error("--policy requires --out-dir")
 
-    outputs = {
-        HEADER: generate_header(codecs),
-        XML: generate_xml(codecs),
-        ROOT / "generated/VideoInterface.inc":
-            generate_interface(codecs, "video"),
-        ROOT / "generated/AudioInterface.inc":
-            generate_interface(codecs, "audio"),
-    }
+    codecs = load_registry(args.registry)
+
+    if args.policy is not None:
+        codecs = apply_policy(
+            codecs,
+            load_policy(args.policy),
+        )
+
+    header_dir = args.out_dir or ROOT / "generated"
+    xml_dir = args.out_dir or ROOT / "config"
+
+    outputs = {}
+
+    if args.emit in ("all", "headers"):
+        outputs.update({
+            header_dir / "CodecRegistry.h":
+                generate_header(codecs),
+            header_dir / "VideoInterface.inc":
+                generate_interface(codecs, "video"),
+            header_dir / "AudioInterface.inc":
+                generate_interface(codecs, "audio"),
+        })
+
+    if args.emit in ("all", "xml"):
+        outputs[xml_dir / "media_codecs_ffmpeg_c2.xml"] = (
+            generate_xml(codecs)
+        )
 
     failed = False
 
     for path, content in outputs.items():
         if args.check:
             if not path.exists() or path.read_text() != content:
-                print(f"OUTDATED: {path.relative_to(ROOT)}")
+                print(f"OUTDATED: {path}")
                 failed = True
             else:
-                print(f"OK: {path.relative_to(ROOT)}")
+                print(f"OK: {path}")
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
-            print(f"Generated: {path.relative_to(ROOT)}")
+            print(f"Generated: {path}")
 
     return int(failed)
 
