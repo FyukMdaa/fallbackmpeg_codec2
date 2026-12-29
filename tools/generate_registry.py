@@ -78,34 +78,30 @@ def generate_header(codecs):
         "",
     ]
 
-    for domain in ("video", "audio"):
-        title = domain.capitalize()
+    lines.append(
+        "static const C2FFMPEGComponentInfo "
+        "kFFMPEGComponents[] = {"
+    )
+
+    for c in codecs:
+        enabled = "true" if c["enabled"] else "false"
+        domain = c["domain"].capitalize()
 
         lines.append(
-            f"static const C2FFMPEGComponentInfo "
-            f"kFFMPEG{title}Components[] = {{"
+            f'    {{ {json.dumps(c["name"])}, '
+            f'{c["mimeSymbol"]}, {c["avCodecId"]}, '
+            f'CodecDomain::{domain}, '
+            f'{enabled}, {c["rank"]}u }},'
         )
 
-        for c in codecs:
-            if c["domain"] != domain:
-                continue
-
-            enabled = "true" if c["enabled"] else "false"
-
-            lines.append(
-                f'    {{ {json.dumps(c["name"])}, '
-                f'{c["mimeSymbol"]}, {c["avCodecId"]}, '
-                f'{enabled}, {c["rank"]}u }},'
-            )
-
-        lines.extend([
-            "};",
-            "",
-            f"static const size_t kNum{title}Components =",
-            f"    sizeof(kFFMPEG{title}Components) /",
-            f"    sizeof(kFFMPEG{title}Components[0]);",
-            "",
-        ])
+    lines.extend([
+        "};",
+        "",
+        "static const size_t kNumComponents =",
+        "    sizeof(kFFMPEGComponents) /",
+        "    sizeof(kFFMPEGComponents[0]);",
+        "",
+    ])
 
     lines.extend(["} // namespace android", ""])
 

@@ -8,33 +8,26 @@
 
 namespace android {
 
-static const C2FFMPEGComponentInfo kFFMPEGVideoComponents[] = {
-    { "c2.ffmpeg.av1.decoder", MEDIA_MIMETYPE_VIDEO_AV1, AV_CODEC_ID_AV1, true, 528u },
-    { "c2.ffmpeg.h263.decoder", MEDIA_MIMETYPE_VIDEO_H263, AV_CODEC_ID_H263, true, 528u },
-    { "c2.ffmpeg.h264.decoder", MEDIA_MIMETYPE_VIDEO_AVC, AV_CODEC_ID_H264, true, 528u },
-    { "c2.ffmpeg.hevc.decoder", MEDIA_MIMETYPE_VIDEO_HEVC, AV_CODEC_ID_HEVC, true, 528u },
-    { "c2.ffmpeg.mpeg2.decoder", MEDIA_MIMETYPE_VIDEO_MPEG2, AV_CODEC_ID_MPEG2VIDEO, true, 528u },
-    { "c2.ffmpeg.mpeg4.decoder", MEDIA_MIMETYPE_VIDEO_MPEG4, AV_CODEC_ID_MPEG4, true, 528u },
-    { "c2.ffmpeg.vp8.decoder", MEDIA_MIMETYPE_VIDEO_VP8, AV_CODEC_ID_VP8, true, 528u },
-    { "c2.ffmpeg.vp9.decoder", MEDIA_MIMETYPE_VIDEO_VP9, AV_CODEC_ID_VP9, true, 528u },
+static const C2FFMPEGComponentInfo kFFMPEGComponents[] = {
+    { "c2.ffmpeg.av1.decoder", MEDIA_MIMETYPE_VIDEO_AV1, AV_CODEC_ID_AV1, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.h263.decoder", MEDIA_MIMETYPE_VIDEO_H263, AV_CODEC_ID_H263, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.h264.decoder", MEDIA_MIMETYPE_VIDEO_AVC, AV_CODEC_ID_H264, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.hevc.decoder", MEDIA_MIMETYPE_VIDEO_HEVC, AV_CODEC_ID_HEVC, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.mpeg2.decoder", MEDIA_MIMETYPE_VIDEO_MPEG2, AV_CODEC_ID_MPEG2VIDEO, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.mpeg4.decoder", MEDIA_MIMETYPE_VIDEO_MPEG4, AV_CODEC_ID_MPEG4, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.vp8.decoder", MEDIA_MIMETYPE_VIDEO_VP8, AV_CODEC_ID_VP8, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.vp9.decoder", MEDIA_MIMETYPE_VIDEO_VP9, AV_CODEC_ID_VP9, CodecDomain::Video, true, 528u },
+    { "c2.ffmpeg.aac.decoder", MEDIA_MIMETYPE_AUDIO_AAC, AV_CODEC_ID_AAC, CodecDomain::Audio, false, 528u },
+    { "c2.ffmpeg.ac3.decoder", MEDIA_MIMETYPE_AUDIO_AC3, AV_CODEC_ID_AC3, CodecDomain::Audio, false, 528u },
+    { "c2.ffmpeg.alac.decoder", MEDIA_MIMETYPE_AUDIO_ALAC, AV_CODEC_ID_ALAC, CodecDomain::Audio, false, 528u },
+    { "c2.ffmpeg.flac.decoder", MEDIA_MIMETYPE_AUDIO_FLAC, AV_CODEC_ID_FLAC, CodecDomain::Audio, false, 528u },
+    { "c2.ffmpeg.mp2.decoder", MEDIA_MIMETYPE_AUDIO_MPEG_LAYER_II, AV_CODEC_ID_MP2, CodecDomain::Audio, false, 528u },
+    { "c2.ffmpeg.mp3.decoder", MEDIA_MIMETYPE_AUDIO_MPEG, AV_CODEC_ID_MP3, CodecDomain::Audio, false, 528u },
+    { "c2.ffmpeg.vorbis.decoder", MEDIA_MIMETYPE_AUDIO_VORBIS, AV_CODEC_ID_VORBIS, CodecDomain::Audio, false, 528u },
 };
 
-static const size_t kNumVideoComponents =
-    sizeof(kFFMPEGVideoComponents) /
-    sizeof(kFFMPEGVideoComponents[0]);
-
-static const C2FFMPEGComponentInfo kFFMPEGAudioComponents[] = {
-    { "c2.ffmpeg.aac.decoder", MEDIA_MIMETYPE_AUDIO_AAC, AV_CODEC_ID_AAC, false, 528u },
-    { "c2.ffmpeg.ac3.decoder", MEDIA_MIMETYPE_AUDIO_AC3, AV_CODEC_ID_AC3, false, 528u },
-    { "c2.ffmpeg.alac.decoder", MEDIA_MIMETYPE_AUDIO_ALAC, AV_CODEC_ID_ALAC, false, 528u },
-    { "c2.ffmpeg.flac.decoder", MEDIA_MIMETYPE_AUDIO_FLAC, AV_CODEC_ID_FLAC, false, 528u },
-    { "c2.ffmpeg.mp2.decoder", MEDIA_MIMETYPE_AUDIO_MPEG_LAYER_II, AV_CODEC_ID_MP2, false, 528u },
-    { "c2.ffmpeg.mp3.decoder", MEDIA_MIMETYPE_AUDIO_MPEG, AV_CODEC_ID_MP3, false, 528u },
-    { "c2.ffmpeg.vorbis.decoder", MEDIA_MIMETYPE_AUDIO_VORBIS, AV_CODEC_ID_VORBIS, false, 528u },
-};
-
-static const size_t kNumAudioComponents =
-    sizeof(kFFMPEGAudioComponents) /
-    sizeof(kFFMPEGAudioComponents[0]);
+static const size_t kNumComponents =
+    sizeof(kFFMPEGComponents) /
+    sizeof(kFFMPEGComponents[0]);
 
 } // namespace android

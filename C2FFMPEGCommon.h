@@ -23,10 +23,16 @@
 
 namespace android {
 
+enum class CodecDomain : uint8_t {
+    Video,
+    Audio,
+};
+
 typedef struct {
     const char* name;
     const char* mediaType;
     enum AVCodecID codecID;
+    CodecDomain domain;
     bool enabled;
     uint32_t rank;
 } C2FFMPEGComponentInfo;

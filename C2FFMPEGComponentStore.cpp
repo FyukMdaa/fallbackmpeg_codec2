@@ -27,8 +27,6 @@
 #include "C2FFMPEGComponentStore.h"
 #include "generated/CodecRegistry.h"
 
-#define RANK_DISABLED 0xFFFFFFFF
-
 namespace android {
 
 
@@ -44,75 +42,136 @@ C2String C2FFMPEGComponentStore::getName() const {
     return "ffmpeg";
 }
 
+namespace {
+
+bool isAvailable(const C2FFMPEGComponentInfo& info) {
+    if (!info.enabled) {
+        return false;
+    }
+
+    const AVCodec* decoder = avcodec_find_decoder(info.codecID);
+
+    if (!decoder) {
+        ALOGW("Decoder unavailable: %s", info.name);
+        return false;
+    }
+
+    const AVMediaType expectedType =
+        info.domain == CodecDomain::Video
+            ? AVMEDIA_TYPE_VIDEO
+            : AVMEDIA_TYPE_AUDIO;
+
+    if (decoder->type != expectedType) {
+        ALOGW("Decoder domain mismatch: %s", info.name);
+        return false;
+    }
+
+    return true;
+}
+
+const C2FFMPEGComponentInfo* findCodec(const C2String& name) {
+    for (const auto& info : kFFMPEGComponents) {
+        if (name == info.name && isAvailable(info)) {
+            return &info;
+        }
+    }
+
+    return nullptr;
+}
+
+} // namespace
+
 c2_status_t C2FFMPEGComponentStore::createComponent(
         C2String name,
         std::shared_ptr<C2Component>* const component) {
     ALOGD("createComponent: %s", name.c_str());
-    for (int i = 0; i < kNumAudioComponents; i++) {
-        auto info = &kFFMPEGAudioComponents[i];
-        if (name == info->name) {
-            component->reset();
-            *component = std::shared_ptr<C2Component>(
-                    new C2FFMPEGAudioDecodeComponent(
-                            info, std::make_shared<C2FFMPEGAudioDecodeInterface>(info, mReflectorHelper)));
-            return C2_OK;
-        }
+
+    if (!component) {
+        return C2_BAD_VALUE;
     }
-    for (int i = 0; i < kNumVideoComponents; i++) {
-        auto info = &kFFMPEGVideoComponents[i];
-        if (name == info->name) {
-            component->reset();
-            *component = std::shared_ptr<C2Component>(
-                    new C2FFMPEGVideoDecodeComponent(
-                            info, std::make_shared<C2FFMPEGVideoDecodeInterface>(info, mReflectorHelper)));
-            return C2_OK;
-        }
+
+    component->reset();
+
+    const auto* info = findCodec(name);
+    if (!info) {
+        return C2_NOT_FOUND;
     }
-    return C2_NOT_FOUND;
+
+    switch (info->domain) {
+        case CodecDomain::Video:
+            *component = std::make_shared<C2FFMPEGVideoDecodeComponent>(
+                info,
+                std::make_shared<C2FFMPEGVideoDecodeInterface>(
+                    info, mReflectorHelper));
+            break;
+
+        case CodecDomain::Audio:
+            *component = std::make_shared<C2FFMPEGAudioDecodeComponent>(
+                info,
+                std::make_shared<C2FFMPEGAudioDecodeInterface>(
+                    info, mReflectorHelper));
+            break;
+    }
+
+    return C2_OK;
 }
 
 c2_status_t C2FFMPEGComponentStore::createInterface(
         C2String name,
         std::shared_ptr<C2ComponentInterface>* const interface) {
     ALOGD("createInterface: %s", name.c_str());
-    for (int i = 0; i < kNumAudioComponents; i++) {
-        auto info = &kFFMPEGAudioComponents[i];
-        if (name == info->name) {
-            interface->reset();
-            *interface = std::shared_ptr<C2ComponentInterface>(
-                    new SimpleInterface<C2FFMPEGAudioDecodeInterface>(
-                            info->name, 0, std::make_shared<C2FFMPEGAudioDecodeInterface>(info, mReflectorHelper)));
-            return C2_OK;
-        }
+
+    if (!interface) {
+        return C2_BAD_VALUE;
     }
-    for (int i = 0; i < kNumVideoComponents; i++) {
-        auto info = &kFFMPEGVideoComponents[i];
-        if (name == info->name) {
-            interface->reset();
-            *interface = std::shared_ptr<C2ComponentInterface>(
-                    new SimpleInterface<C2FFMPEGVideoDecodeInterface>(
-                            info->name, 0, std::make_shared<C2FFMPEGVideoDecodeInterface>(info, mReflectorHelper)));
-            return C2_OK;
-        }
+
+    interface->reset();
+
+    const auto* info = findCodec(name);
+    if (!info) {
+        return C2_NOT_FOUND;
     }
-    ALOGE("createInterface: unknown component = %s", name.c_str());
-    return C2_NOT_FOUND;
+
+    switch (info->domain) {
+        case CodecDomain::Video:
+            *interface = std::make_shared<
+                SimpleInterface<C2FFMPEGVideoDecodeInterface>>(
+                    info->name, 0,
+                    std::make_shared<C2FFMPEGVideoDecodeInterface>(
+                        info, mReflectorHelper));
+            break;
+
+        case CodecDomain::Audio:
+            *interface = std::make_shared<
+                SimpleInterface<C2FFMPEGAudioDecodeInterface>>(
+                    info->name, 0,
+                    std::make_shared<C2FFMPEGAudioDecodeInterface>(
+                        info, mReflectorHelper));
+            break;
+    }
+
+    return C2_OK;
 }
 
 std::vector<std::shared_ptr<const C2Component::Traits>>
         C2FFMPEGComponentStore::listComponents() {
     std::vector<std::shared_ptr<const C2Component::Traits>> ret;
 
-    for (size_t i = 0; i < kNumVideoComponents; i++) {
-        const auto &info = kFFMPEGVideoComponents[i];
+    ret.reserve(kNumComponents);
 
-        if (!info.enabled) {
+    for (const auto& info : kFFMPEGComponents) {
+        if (!isAvailable(info)) {
             continue;
         }
 
         auto traits = std::make_shared<C2Component::Traits>();
+
         traits->name = info.name;
-        traits->domain = C2Component::DOMAIN_VIDEO;
+        traits->domain =
+            info.domain == CodecDomain::Video
+                ? C2Component::DOMAIN_VIDEO
+                : C2Component::DOMAIN_AUDIO;
+
         traits->kind = C2Component::KIND_DECODER;
         traits->mediaType = info.mediaType;
         traits->rank = info.rank;
