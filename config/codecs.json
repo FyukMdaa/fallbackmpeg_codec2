@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "codecs": [
+    {
+      "id": "av1",
+      "name": "c2.ffmpeg.av1.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_AV1",
+      "avCodecId": "AV_CODEC_ID_AV1",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/av01",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2048x2048"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "h263",
+      "name": "c2.ffmpeg.h263.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_H263",
+      "avCodecId": "AV_CODEC_ID_H263",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/3gpp",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2048x2048"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "h264",
+      "name": "c2.ffmpeg.h264.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_AVC",
+      "avCodecId": "AV_CODEC_ID_H264",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/avc",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2560x2560"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "block-size",
+              "value": "16x16"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "block-count",
+              "range": "1-14400"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hevc",
+      "name": "c2.ffmpeg.hevc.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_HEVC",
+      "avCodecId": "AV_CODEC_ID_HEVC",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/hevc",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2560x2560"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "block-size",
+              "value": "16x16"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "block-count",
+              "range": "1-14400"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpeg2",
+      "name": "c2.ffmpeg.mpeg2.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_MPEG2",
+      "avCodecId": "AV_CODEC_ID_MPEG2VIDEO",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/mpeg2",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2048x2048"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mpeg4",
+      "name": "c2.ffmpeg.mpeg4.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_MPEG4",
+      "avCodecId": "AV_CODEC_ID_MPEG4",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/mp4v-es",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2048x2048"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vp8",
+      "name": "c2.ffmpeg.vp8.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_VP8",
+      "avCodecId": "AV_CODEC_ID_VP8",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/x-vnd.on2.vp8",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2048x2048"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vp9",
+      "name": "c2.ffmpeg.vp9.decoder",
+      "domain": "video",
+      "mimeSymbol": "MEDIA_MIMETYPE_VIDEO_VP9",
+      "avCodecId": "AV_CODEC_ID_VP9",
+      "enabled": true,
+      "rank": 528,
+      "mime": "video/x-vnd.on2.vp9",
+      "advertised": {
+        "elements": [
+          {
+            "tag": "Attribute",
+            "attributes": {
+              "name": "software-codec"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "size",
+              "min": "16x16",
+              "max": "2048x2048"
+            }
+          },
+          {
+            "tag": "Limit",
+            "attributes": {
+              "name": "alignment",
+              "value": "2x2"
+            }
+          },
+          {
+            "tag": "Feature",
+            "attributes": {
+              "name": "adaptive-playback"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aac",
+      "name": "c2.ffmpeg.aac.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_AAC",
+      "avCodecId": "AV_CODEC_ID_AAC",
+      "enabled": false,
+      "rank": 528
+    },
+    {
+      "id": "ac3",
+      "name": "c2.ffmpeg.ac3.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_AC3",
+      "avCodecId": "AV_CODEC_ID_AC3",
+      "enabled": false,
+      "rank": 528
+    },
+    {
+      "id": "alac",
+      "name": "c2.ffmpeg.alac.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_ALAC",
+      "avCodecId": "AV_CODEC_ID_ALAC",
+      "enabled": false,
+      "rank": 528
+    },
+    {
+      "id": "flac",
+      "name": "c2.ffmpeg.flac.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_FLAC",
+      "avCodecId": "AV_CODEC_ID_FLAC",
+      "enabled": false,
+      "rank": 528
+    },
+    {
+      "id": "mp2",
+      "name": "c2.ffmpeg.mp2.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_MPEG_LAYER_II",
+      "avCodecId": "AV_CODEC_ID_MP2",
+      "enabled": false,
+      "rank": 528
+    },
+    {
+      "id": "mp3",
+      "name": "c2.ffmpeg.mp3.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_MPEG",
+      "avCodecId": "AV_CODEC_ID_MP3",
+      "enabled": false,
+      "rank": 528
+    },
+    {
+      "id": "vorbis",
+      "name": "c2.ffmpeg.vorbis.decoder",
+      "domain": "audio",
+      "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_VORBIS",
+      "avCodecId": "AV_CODEC_ID_VORBIS",
+      "enabled": false,
+      "rank": 528
+    }
+  ]
+}

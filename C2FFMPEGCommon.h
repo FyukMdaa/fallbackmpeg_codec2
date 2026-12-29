@@ -17,6 +17,7 @@
 #ifndef C2_FFMPEG_COMPONENT_COMMON_H
 #define C2_FFMPEG_COMPONENT_COMMON_H
 
+#include <cstdint>
 #include <media/stagefright/foundation/MediaDefs.h>
 #include "ffmpeg_utils.h"
 
@@ -26,6 +27,8 @@ typedef struct {
     const char* name;
     const char* mediaType;
     enum AVCodecID codecID;
+    bool enabled;
+    uint32_t rank;
 } C2FFMPEGComponentInfo;
 
 } // namespace android
