@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "codecs": [
     {
       "id": "av1",
@@ -40,6 +40,40 @@
             }
           }
         ]
+      },
+      "interface": {
+        "profileLevel": {
+          "defaultProfile": "PROFILE_AV1_0",
+          "defaultLevel": "LEVEL_AV1_2_1",
+          "profiles": [
+            "PROFILE_AV1_0",
+            "PROFILE_AV1_1"
+          ],
+          "levels": [
+            "LEVEL_AV1_2",
+            "LEVEL_AV1_2_1",
+            "LEVEL_AV1_2_2",
+            "LEVEL_AV1_2_3",
+            "LEVEL_AV1_3",
+            "LEVEL_AV1_3_1",
+            "LEVEL_AV1_3_2",
+            "LEVEL_AV1_3_3",
+            "LEVEL_AV1_4",
+            "LEVEL_AV1_4_1",
+            "LEVEL_AV1_4_2",
+            "LEVEL_AV1_4_3",
+            "LEVEL_AV1_5",
+            "LEVEL_AV1_5_1",
+            "LEVEL_AV1_5_2",
+            "LEVEL_AV1_5_3"
+          ]
+        },
+        "outputDelay": {
+          "mode": "range",
+          "default": 8,
+          "min": 0,
+          "max": 34
+        }
       }
     },
     {
@@ -81,7 +115,8 @@
             }
           }
         ]
-      }
+      },
+      "interface": {}
     },
     {
       "id": "h264",
@@ -136,6 +171,45 @@
             }
           }
         ]
+      },
+      "interface": {
+        "profileLevel": {
+          "defaultProfile": "PROFILE_AVC_CONSTRAINED_BASELINE",
+          "defaultLevel": "LEVEL_AVC_5_2",
+          "profiles": [
+            "PROFILE_AVC_CONSTRAINED_BASELINE",
+            "PROFILE_AVC_BASELINE",
+            "PROFILE_AVC_MAIN",
+            "PROFILE_AVC_CONSTRAINED_HIGH",
+            "PROFILE_AVC_PROGRESSIVE_HIGH",
+            "PROFILE_AVC_HIGH"
+          ],
+          "levels": [
+            "LEVEL_AVC_1",
+            "LEVEL_AVC_1B",
+            "LEVEL_AVC_1_1",
+            "LEVEL_AVC_1_2",
+            "LEVEL_AVC_1_3",
+            "LEVEL_AVC_2",
+            "LEVEL_AVC_2_1",
+            "LEVEL_AVC_2_2",
+            "LEVEL_AVC_3",
+            "LEVEL_AVC_3_1",
+            "LEVEL_AVC_3_2",
+            "LEVEL_AVC_4",
+            "LEVEL_AVC_4_1",
+            "LEVEL_AVC_4_2",
+            "LEVEL_AVC_5",
+            "LEVEL_AVC_5_1",
+            "LEVEL_AVC_5_2"
+          ]
+        },
+        "outputDelay": {
+          "mode": "range",
+          "default": 8,
+          "min": 0,
+          "max": 34
+        }
       }
     },
     {
@@ -191,6 +265,40 @@
             }
           }
         ]
+      },
+      "interface": {
+        "profileLevel": {
+          "defaultProfile": "PROFILE_HEVC_MAIN",
+          "defaultLevel": "LEVEL_HEVC_MAIN_5_1",
+          "profiles": [
+            "PROFILE_HEVC_MAIN",
+            "PROFILE_HEVC_MAIN_10",
+            "PROFILE_HEVC_MAIN_STILL"
+          ],
+          "levels": [
+            "LEVEL_HEVC_MAIN_1",
+            "LEVEL_HEVC_MAIN_2",
+            "LEVEL_HEVC_MAIN_2_1",
+            "LEVEL_HEVC_MAIN_3",
+            "LEVEL_HEVC_MAIN_3_1",
+            "LEVEL_HEVC_MAIN_4",
+            "LEVEL_HEVC_MAIN_4_1",
+            "LEVEL_HEVC_MAIN_5",
+            "LEVEL_HEVC_MAIN_5_1",
+            "LEVEL_HEVC_MAIN_5_2",
+            "LEVEL_HEVC_HIGH_4",
+            "LEVEL_HEVC_HIGH_4_1",
+            "LEVEL_HEVC_HIGH_5",
+            "LEVEL_HEVC_HIGH_5_1",
+            "LEVEL_HEVC_HIGH_5_2"
+          ]
+        },
+        "outputDelay": {
+          "mode": "range",
+          "default": 8,
+          "min": 0,
+          "max": 34
+        }
       }
     },
     {
@@ -232,6 +340,26 @@
             }
           }
         ]
+      },
+      "interface": {
+        "profileLevel": {
+          "defaultProfile": "PROFILE_MP2V_SIMPLE",
+          "defaultLevel": "LEVEL_MP2V_HIGH",
+          "profiles": [
+            "PROFILE_MP2V_SIMPLE",
+            "PROFILE_MP2V_MAIN"
+          ],
+          "levels": [
+            "LEVEL_MP2V_LOW",
+            "LEVEL_MP2V_MAIN",
+            "LEVEL_MP2V_HIGH_1440",
+            "LEVEL_MP2V_HIGH"
+          ]
+        },
+        "outputDelay": {
+          "mode": "constant",
+          "value": 3
+        }
       }
     },
     {
@@ -273,7 +401,8 @@
             }
           }
         ]
-      }
+      },
+      "interface": {}
     },
     {
       "id": "vp8",
@@ -314,7 +443,8 @@
             }
           }
         ]
-      }
+      },
+      "interface": {}
     },
     {
       "id": "vp9",
@@ -355,6 +485,27 @@
             }
           }
         ]
+      },
+      "interface": {
+        "profileLevel": {
+          "defaultProfile": "PROFILE_VP9_0",
+          "defaultLevel": "LEVEL_VP9_5",
+          "profiles": [
+            "PROFILE_VP9_0",
+            "PROFILE_VP9_2"
+          ],
+          "levels": [
+            "LEVEL_VP9_1",
+            "LEVEL_VP9_1_1",
+            "LEVEL_VP9_2",
+            "LEVEL_VP9_2_1",
+            "LEVEL_VP9_3",
+            "LEVEL_VP9_3_1",
+            "LEVEL_VP9_4",
+            "LEVEL_VP9_4_1",
+            "LEVEL_VP9_5"
+          ]
+        }
       }
     },
     {
@@ -364,7 +515,8 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_AAC",
       "avCodecId": "AV_CODEC_ID_AAC",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {}
     },
     {
       "id": "ac3",
@@ -373,7 +525,8 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_AC3",
       "avCodecId": "AV_CODEC_ID_AC3",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {}
     },
     {
       "id": "alac",
@@ -382,7 +535,8 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_ALAC",
       "avCodecId": "AV_CODEC_ID_ALAC",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {}
     },
     {
       "id": "flac",
@@ -391,7 +545,10 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_FLAC",
       "avCodecId": "AV_CODEC_ID_FLAC",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {
+        "inputMaxBufferSize": 32768
+      }
     },
     {
       "id": "mp2",
@@ -400,7 +557,8 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_MPEG_LAYER_II",
       "avCodecId": "AV_CODEC_ID_MP2",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {}
     },
     {
       "id": "mp3",
@@ -409,7 +567,8 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_MPEG",
       "avCodecId": "AV_CODEC_ID_MP3",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {}
     },
     {
       "id": "vorbis",
@@ -418,7 +577,82 @@
       "mimeSymbol": "MEDIA_MIMETYPE_AUDIO_VORBIS",
       "avCodecId": "AV_CODEC_ID_VORBIS",
       "enabled": false,
-      "rank": 528
+      "rank": 528,
+      "interface": {}
     }
-  ]
+  ],
+  "interfaceDefaults": {
+    "video": {
+      "size": {
+        "default": [
+          320,
+          240
+        ],
+        "min": [
+          16,
+          16
+        ],
+        "max": [
+          4080,
+          4080
+        ],
+        "alignment": [
+          2,
+          2
+        ]
+      },
+      "outputDelay": {
+        "mode": "threadScaled",
+        "multiplier": 2
+      },
+      "profileLevel": null
+    },
+    "audio": {
+      "outputDelay": {
+        "mode": "range",
+        "default": 2,
+        "min": 0,
+        "max": 16
+      },
+      "sampleRate": {
+        "default": 44100,
+        "values": [
+          7350,
+          8000,
+          11025,
+          12000,
+          16000,
+          22050,
+          24000,
+          32000,
+          44100,
+          48000,
+          64000,
+          88200,
+          96000,
+          192000
+        ]
+      },
+      "bitrate": {
+        "default": 64000,
+        "min": 8000,
+        "max": 320000
+      },
+      "channelCount": {
+        "default": 2,
+        "min": 1,
+        "max": 8
+      },
+      "pcmEncoding": {
+        "default": "PCM_16",
+        "values": [
+          "PCM_16",
+          "PCM_8",
+          "PCM_FLOAT",
+          "PCM_32"
+        ]
+      },
+      "inputMaxBufferSize": null
+    }
+  }
 }

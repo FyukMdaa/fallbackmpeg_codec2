@@ -18,13 +18,12 @@
 #include <android-base/properties.h>
 #include <log/log.h>
 #include <thread>
+#include <cstring>
 
 #include <media/stagefright/foundation/MediaDefs.h>
 #include "C2FFMPEGVideoDecodeInterface.h"
 
 namespace android {
-
-constexpr size_t kMaxDimension = 4080;
 
 C2FFMPEGVideoDecodeInterface::C2FFMPEGVideoDecodeInterface(
         const C2FFMPEGComponentInfo* componentInfo,
@@ -47,173 +46,7 @@ C2FFMPEGVideoDecodeInterface::C2FFMPEGVideoDecodeInterface(
             .withConstValue(new C2ComponentAttributesSetting(C2Component::ATTRIB_IS_TEMPORAL))
             .build());
 
-    addParameter(
-            DefineParam(mSize, C2_PARAMKEY_PICTURE_SIZE)
-            .withDefault(new C2StreamPictureSizeInfo::output(0u, 320, 240))
-            .withFields({
-                C2F(mSize, width).inRange(16, kMaxDimension, 2),
-                C2F(mSize, height).inRange(16, kMaxDimension, 2),
-            })
-            .withSetter(SizeSetter)
-            .build());
-
-    if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_VIDEO_MPEG2) == 0) {
-        addParameter(
-                DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
-                .withConstValue(new C2PortActualDelayTuning::output(3u))
-                .build());
-
-        addParameter(
-                DefineParam(mProfileLevel, C2_PARAMKEY_PROFILE_LEVEL)
-                .withDefault(new C2StreamProfileLevelInfo::input(0u,
-                        C2Config::PROFILE_MP2V_SIMPLE, C2Config::LEVEL_MP2V_HIGH))
-                .withFields({
-                    C2F(mProfileLevel, profile).oneOf({
-                            C2Config::PROFILE_MP2V_SIMPLE,
-                            C2Config::PROFILE_MP2V_MAIN}),
-                    C2F(mProfileLevel, level).oneOf({
-                            C2Config::LEVEL_MP2V_LOW,
-                            C2Config::LEVEL_MP2V_MAIN,
-                            C2Config::LEVEL_MP2V_HIGH_1440,
-                            C2Config::LEVEL_MP2V_HIGH})
-                })
-                .withSetter(ProfileLevelSetter, mSize)
-                .build());
-    }
-
-    else if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_VIDEO_AVC) == 0) {
-        addParameter(
-                DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
-                .withDefault(new C2PortActualDelayTuning::output(8u))
-                .withFields({C2F(mActualOutputDelay, value).inRange(0, 34u)})
-                .withSetter(Setter<decltype(*mActualOutputDelay)>::StrictValueWithNoDeps)
-                .build());
-
-        addParameter(
-                DefineParam(mProfileLevel, C2_PARAMKEY_PROFILE_LEVEL)
-                .withDefault(new C2StreamProfileLevelInfo::input(0u,
-                        C2Config::PROFILE_AVC_CONSTRAINED_BASELINE, C2Config::LEVEL_AVC_5_2))
-                .withFields({
-                    C2F(mProfileLevel, profile).oneOf({
-                            C2Config::PROFILE_AVC_CONSTRAINED_BASELINE,
-                            C2Config::PROFILE_AVC_BASELINE,
-                            C2Config::PROFILE_AVC_MAIN,
-                            C2Config::PROFILE_AVC_CONSTRAINED_HIGH,
-                            C2Config::PROFILE_AVC_PROGRESSIVE_HIGH,
-                            C2Config::PROFILE_AVC_HIGH}),
-                    C2F(mProfileLevel, level).oneOf({
-                            C2Config::LEVEL_AVC_1, C2Config::LEVEL_AVC_1B, C2Config::LEVEL_AVC_1_1,
-                            C2Config::LEVEL_AVC_1_2, C2Config::LEVEL_AVC_1_3,
-                            C2Config::LEVEL_AVC_2, C2Config::LEVEL_AVC_2_1, C2Config::LEVEL_AVC_2_2,
-                            C2Config::LEVEL_AVC_3, C2Config::LEVEL_AVC_3_1, C2Config::LEVEL_AVC_3_2,
-                            C2Config::LEVEL_AVC_4, C2Config::LEVEL_AVC_4_1, C2Config::LEVEL_AVC_4_2,
-                            C2Config::LEVEL_AVC_5, C2Config::LEVEL_AVC_5_1, C2Config::LEVEL_AVC_5_2
-                    })
-                })
-                .withSetter(ProfileLevelSetter, mSize)
-                .build());
-    }
-
-    else if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_VIDEO_HEVC) == 0) {
-        addParameter(
-                DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
-                .withDefault(new C2PortActualDelayTuning::output(8u))
-                .withFields({C2F(mActualOutputDelay, value).inRange(0, 34u)})
-                .withSetter(Setter<decltype(*mActualOutputDelay)>::StrictValueWithNoDeps)
-                .build());
-
-        addParameter(
-                DefineParam(mProfileLevel, C2_PARAMKEY_PROFILE_LEVEL)
-                .withDefault(new C2StreamProfileLevelInfo::input(0u,
-                        C2Config::PROFILE_HEVC_MAIN, C2Config::LEVEL_HEVC_MAIN_5_1))
-                .withFields({
-                    C2F(mProfileLevel, profile).oneOf({
-                            C2Config::PROFILE_HEVC_MAIN,
-                            C2Config::PROFILE_HEVC_MAIN_10,
-                            C2Config::PROFILE_HEVC_MAIN_STILL}),
-                    C2F(mProfileLevel, level).oneOf({
-                            C2Config::LEVEL_HEVC_MAIN_1,
-                            C2Config::LEVEL_HEVC_MAIN_2, C2Config::LEVEL_HEVC_MAIN_2_1,
-                            C2Config::LEVEL_HEVC_MAIN_3, C2Config::LEVEL_HEVC_MAIN_3_1,
-                            C2Config::LEVEL_HEVC_MAIN_4, C2Config::LEVEL_HEVC_MAIN_4_1,
-                            C2Config::LEVEL_HEVC_MAIN_5, C2Config::LEVEL_HEVC_MAIN_5_1,
-                            C2Config::LEVEL_HEVC_MAIN_5_2, C2Config::LEVEL_HEVC_HIGH_4,
-                            C2Config::LEVEL_HEVC_HIGH_4_1, C2Config::LEVEL_HEVC_HIGH_5,
-                            C2Config::LEVEL_HEVC_HIGH_5_1, C2Config::LEVEL_HEVC_HIGH_5_2
-                    })
-                })
-                .withSetter(ProfileLevelSetter, mSize)
-                .build());
-    }
-
-    else if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_VIDEO_AV1) == 0) {
-        addParameter(
-                DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
-                .withDefault(new C2PortActualDelayTuning::output(8u))
-                .withFields({C2F(mActualOutputDelay, value).inRange(0, 34u)})
-                .withSetter(Setter<decltype(*mActualOutputDelay)>::StrictValueWithNoDeps)
-                .build());
-
-        addParameter(
-                DefineParam(mProfileLevel, C2_PARAMKEY_PROFILE_LEVEL)
-                .withDefault(new C2StreamProfileLevelInfo::input(0u,
-                        C2Config::PROFILE_AV1_0, C2Config::LEVEL_AV1_2_1))
-                .withFields({
-                    C2F(mProfileLevel, profile).oneOf({
-                            C2Config::PROFILE_AV1_0,
-                            C2Config::PROFILE_AV1_1}),
-                    C2F(mProfileLevel, level).oneOf({
-                            C2Config::LEVEL_AV1_2, C2Config::LEVEL_AV1_2_1,
-                            C2Config::LEVEL_AV1_2_2, C2Config::LEVEL_AV1_2_3,
-                            C2Config::LEVEL_AV1_3, C2Config::LEVEL_AV1_3_1,
-                            C2Config::LEVEL_AV1_3_2, C2Config::LEVEL_AV1_3_3,
-                            C2Config::LEVEL_AV1_4, C2Config::LEVEL_AV1_4_1,
-                            C2Config::LEVEL_AV1_4_2, C2Config::LEVEL_AV1_4_3,
-                            C2Config::LEVEL_AV1_5, C2Config::LEVEL_AV1_5_1,
-                            C2Config::LEVEL_AV1_5_2, C2Config::LEVEL_AV1_5_3
-                    })
-                })
-                .withSetter(ProfileLevelSetter, mSize)
-                .build());
-    }
-
-    else {
-        int nthreads = base::GetIntProperty("debug.ffmpeg_codec2.threads", 0);
-
-        if (nthreads <= 0) {
-            nthreads = std::thread::hardware_concurrency();
-        }
-
-        addParameter(
-                DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
-                .withConstValue(new C2PortActualDelayTuning::output(2 * nthreads))
-                .build());
-
-        if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_VIDEO_VP9) == 0) {
-            addParameter(
-                    DefineParam(mProfileLevel, C2_PARAMKEY_PROFILE_LEVEL)
-                    .withDefault(new C2StreamProfileLevelInfo::input(0u,
-                            C2Config::PROFILE_VP9_0, C2Config::LEVEL_VP9_5))
-                    .withFields({
-                        C2F(mProfileLevel, profile).oneOf({
-                                C2Config::PROFILE_VP9_0,
-                                C2Config::PROFILE_VP9_2}),
-                        C2F(mProfileLevel, level).oneOf({
-                                C2Config::LEVEL_VP9_1,
-                                C2Config::LEVEL_VP9_1_1,
-                                C2Config::LEVEL_VP9_2,
-                                C2Config::LEVEL_VP9_2_1,
-                                C2Config::LEVEL_VP9_3,
-                                C2Config::LEVEL_VP9_3_1,
-                                C2Config::LEVEL_VP9_4,
-                                C2Config::LEVEL_VP9_4_1,
-                                C2Config::LEVEL_VP9_5,
-                        })
-                    })
-                    .withSetter(ProfileLevelSetter, mSize)
-                    .build());
-        }
-    }
+#include "generated/VideoInterface.inc"
 
     C2ChromaOffsetStruct locations[1] = { C2ChromaOffsetStruct::ITU_YUV_420_0() };
     std::shared_ptr<C2StreamColorInfo::output> defaultColorInfo =

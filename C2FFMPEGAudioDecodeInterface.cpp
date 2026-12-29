@@ -16,16 +16,12 @@
 
 #define LOG_TAG "C2FFMPEGAudioDecodeInterface"
 #include <log/log.h>
+#include <cstring>
 
 #include <media/stagefright/foundation/MediaDefs.h>
 #include "C2FFMPEGAudioDecodeInterface.h"
 
-#define MAX_CHANNEL_COUNT 8
-
 namespace android {
-
-constexpr size_t kDefaultOutputPortDelay = 2;
-constexpr size_t kMaxOutputPortDelay = 16;
 
 C2FFMPEGAudioDecodeInterface::C2FFMPEGAudioDecodeInterface(
         const C2FFMPEGComponentInfo* componentInfo,
@@ -43,55 +39,8 @@ C2FFMPEGAudioDecodeInterface::C2FFMPEGAudioDecodeInterface(
     noTimeStretch();
     setDerivedInstance(this);
 
-    addParameter(
-            DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
-            .withDefault(new C2PortActualDelayTuning::output(kDefaultOutputPortDelay))
-            .withFields({C2F(mActualOutputDelay, value).inRange(0, kMaxOutputPortDelay)})
-            .withSetter(Setter<decltype(*mActualOutputDelay)>::StrictValueWithNoDeps)
-            .build());
+#include "generated/AudioInterface.inc"
 
-    addParameter(
-            DefineParam(mSampleRate, C2_PARAMKEY_SAMPLE_RATE)
-            .withDefault(new C2StreamSampleRateInfo::output(0u, 44100))
-            .withFields({C2F(mSampleRate, value).oneOf({
-                7350, 8000, 11025, 12000, 16000, 22050, 24000, 32000,
-                44100, 48000, 64000, 88200, 96000, 192000
-            })})
-            .withSetter(Setter<decltype(*mSampleRate)>::NonStrictValueWithNoDeps)
-            .build());
-
-    addParameter(
-            DefineParam(mBitrate, C2_PARAMKEY_BITRATE)
-            .withDefault(new C2StreamBitrateInfo::input(0u, 64000))
-            .withFields({C2F(mBitrate, value).inRange(8000, 320000)})
-            .withSetter(Setter<decltype(*mBitrate)>::NonStrictValueWithNoDeps)
-            .build());
-
-    addParameter(
-            DefineParam(mChannelCount, C2_PARAMKEY_CHANNEL_COUNT)
-            .withDefault(new C2StreamChannelCountInfo::output(0u, 2))
-            .withFields({C2F(mChannelCount, value).inRange(1, MAX_CHANNEL_COUNT)})
-            .withSetter(Setter<decltype(*mChannelCount)>::StrictValueWithNoDeps)
-            .build());
-
-    addParameter(
-            DefineParam(mPcmEncodingInfo, C2_PARAMKEY_PCM_ENCODING)
-            .withDefault(new C2StreamPcmEncodingInfo::output(0u, C2Config::PCM_16))
-            .withFields({C2F(mPcmEncodingInfo, value).oneOf({
-                 C2Config::PCM_16,
-                 C2Config::PCM_8,
-                 C2Config::PCM_FLOAT,
-                 C2Config::PCM_32})
-            })
-            .withSetter((Setter<decltype(*mPcmEncodingInfo)>::StrictValueWithNoDeps))
-            .build());
-
-    if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_AUDIO_FLAC) == 0) {
-        addParameter(
-                DefineParam(mInputMaxBufSize, C2_PARAMKEY_INPUT_MAX_BUFFER_SIZE)
-                .withConstValue(new C2StreamMaxBufferSizeInfo::input(0u, 32768))
-                .build());
-    }
 }
 
 } // namespace android

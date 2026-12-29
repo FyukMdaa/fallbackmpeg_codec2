@@ -7,6 +7,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from interface_codegen import generate_interface
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "config/codecs.json"
@@ -17,7 +18,7 @@ XML = ROOT / "config/media_codecs_ffmpeg_c2.xml"
 def load_registry():
     data = json.loads(REGISTRY.read_text())
 
-    if data["schemaVersion"] != 1:
+    if data["schemaVersion"] != 2:
         raise ValueError("Unsupported registry schema")
 
     codecs = data["codecs"]
@@ -60,6 +61,14 @@ def load_registry():
                 raise ValueError(
                     f"Missing advertised capabilities: {c['name']}"
                 )
+
+    defaults = data["interfaceDefaults"]
+
+    for c in codecs:
+        c["interface"] = {
+            **defaults[c["domain"]],
+            **c.get("interface", {})
+        }
 
     return codecs
 
@@ -152,6 +161,10 @@ def main():
     outputs = {
         HEADER: generate_header(codecs),
         XML: generate_xml(codecs),
+        ROOT / "generated/VideoInterface.inc":
+            generate_interface(codecs, "video"),
+        ROOT / "generated/AudioInterface.inc":
+            generate_interface(codecs, "audio"),
     }
 
     failed = False
