@@ -1,0 +1,24 @@
+Input: {max-bitrate=4695547, sar-width=1, track-id=1, level=16384, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1148, csd-1=java.nio.HeapByteBuffer[pos=0 lim=8 cap=8], sar-height=1, durationUs=5000000, display-height=2560, width=1148, max-input-size=68273, frame-rate=12, height=2560, csd-0=java.nio.HeapByteBuffer[pos=0 lim=31 cap=31]}
+Creating: c2.ffmpeg.h264.decoder
+Configuring: surface
+Started
+Output format: {crop-right=1147, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=1, color-transfer=3, sar-height=1, crop-bottom=2559, crop-left=0, width=1148, color-range=2, crop-top=0, rotation-degrees=0, height=2560}
+PASS codec=c2.ffmpeg.h264.decoder mode=surface input=60 output=60 time=1.04s fps=57.76
+Input: {max-bitrate=4932614, sar-width=1, track-id=1, level=1024, mime=video/hevc, frame-count=300, profile=2, language=und, display-width=1920, sar-height=1, durationUs=10000000, display-height=1080, width=1920, max-input-size=51983, frame-rate=30, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2428 cap=2428]}
+Creating: c2.ffmpeg.hevc.decoder
+Configuring: surface
+Started
+Output format: {crop-right=1919, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=1, color-transfer=3, sar-height=1, crop-bottom=1079, crop-left=0, width=1920, color-range=2, crop-top=0, rotation-degrees=0, height=1080}
+PASS codec=c2.ffmpeg.hevc.decoder mode=surface input=300 output=300 time=5.44s fps=55.17
+Input: {max-bitrate=4695547, sar-width=1, track-id=1, level=16384, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1148, csd-1=java.nio.HeapByteBuffer[pos=0 lim=8 cap=8], sar-height=1, durationUs=5000000, display-height=2560, width=1148, max-input-size=68273, frame-rate=12, height=2560, csd-0=java.nio.HeapByteBuffer[pos=0 lim=31 cap=31]}
+Creating: c2.ffmpeg.h264.decoder
+Configuring: buffer
+Started
+Output format: {crop-right=1147, sar-width=1, color-format=2135033992, slice-height=3200, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, stride=1152, color-standard=0, color-transfer=0, sar-height=1, crop-bottom=2559, crop-left=0, width=1148, color-range=0, crop-top=0, rotation-degrees=0, height=2560}
+PASS codec=c2.ffmpeg.h264.decoder mode=buffer input=60 output=60 time=0.67s fps=90.03
+Input: {max-bitrate=4932614, sar-width=1, track-id=1, level=1024, mime=video/hevc, frame-count=300, profile=2, language=und, display-width=1920, sar-height=1, durationUs=10000000, display-height=1080, width=1920, max-input-size=51983, frame-rate=30, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2428 cap=2428]}
+Creating: c2.ffmpeg.hevc.decoder
+Configuring: buffer
+Started
+Output format: {crop-right=1919, sar-width=1, color-format=2135033992, slice-height=1350, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, stride=1920, color-standard=0, color-transfer=0, sar-height=1, crop-bottom=1079, crop-left=0, width=1920, color-range=0, crop-top=0, rotation-degrees=0, height=1080}
+PASS codec=c2.ffmpeg.hevc.decoder mode=buffer input=300 output=300 time=5.17s fps=58.02

@@ -1,0 +1,24 @@
+Input: {track-id=1, durationUs=5000000, display-height=360, mime=video/x-vnd.on2.vp9, profile=4, width=640, language=und, color-range=2, csd-0=java.nio.HeapByteBuffer[pos=0 lim=9 cap=9], height=360, display-width=640}
+Creating: c2.ffmpeg.vp9.decoder
+Configuring: surface
+Started
+Output format: {crop-right=639, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=4, color-transfer=3, sar-height=1, crop-bottom=359, crop-left=0, width=640, color-range=2, crop-top=0, rotation-degrees=0, height=360}
+PASS codec=c2.ffmpeg.vp9.decoder mode=surface input=120 output=120 time=0.42s fps=287.20
+Input: {max-bitrate=2892385, sar-width=1, track-id=1, level=32, mime=video/av01, frame-count=120, profile=1, bitrate=2892385, language=und, display-width=1280, sar-height=1, durationUs=5000000, display-height=720, width=1280, max-input-size=109129, frame-rate=24, csd-0=java.nio.HeapByteBuffer[pos=0 lim=17 cap=17], height=720}
+Creating: c2.ffmpeg.av1.decoder
+Configuring: surface
+Started
+Output format: {crop-right=1279, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=1, color-transfer=3, sar-height=1, crop-bottom=719, crop-left=0, width=1280, color-range=2, crop-top=0, rotation-degrees=0, height=720}
+PASS codec=c2.ffmpeg.av1.decoder mode=surface input=120 output=120 time=0.64s fps=186.71
+Input: {track-id=1, durationUs=5000000, display-height=360, mime=video/x-vnd.on2.vp9, profile=4, width=640, language=und, color-range=2, csd-0=java.nio.HeapByteBuffer[pos=0 lim=9 cap=9], height=360, display-width=640}
+Creating: c2.ffmpeg.vp9.decoder
+Configuring: buffer
+Started
+Output format: {crop-right=639, sar-width=1, color-format=2135033992, slice-height=450, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, stride=640, color-standard=0, color-transfer=0, sar-height=1, crop-bottom=359, crop-left=0, width=640, color-range=2, crop-top=0, rotation-degrees=0, height=360}
+PASS codec=c2.ffmpeg.vp9.decoder mode=buffer input=120 output=120 time=0.45s fps=268.30
+Input: {max-bitrate=2892385, sar-width=1, track-id=1, level=32, mime=video/av01, frame-count=120, profile=1, bitrate=2892385, language=und, display-width=1280, sar-height=1, durationUs=5000000, display-height=720, width=1280, max-input-size=109129, frame-rate=24, csd-0=java.nio.HeapByteBuffer[pos=0 lim=17 cap=17], height=720}
+Creating: c2.ffmpeg.av1.decoder
+Configuring: buffer
+Started
+Output format: {crop-right=1279, sar-width=1, color-format=2135033992, slice-height=900, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, stride=1280, color-standard=0, color-transfer=0, sar-height=1, crop-bottom=719, crop-left=0, width=1280, color-range=0, crop-top=0, rotation-degrees=0, height=720}
+PASS codec=c2.ffmpeg.av1.decoder mode=buffer input=120 output=120 time=0.66s fps=181.80
