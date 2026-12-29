@@ -46,7 +46,7 @@ C2FFMPEGVideoDecodeInterface::C2FFMPEGVideoDecodeInterface(
             .withConstValue(new C2ComponentAttributesSetting(C2Component::ATTRIB_IS_TEMPORAL))
             .build());
 
-#include "generated/VideoInterface.inc"
+#include "VideoInterface.inc"
 
     C2ChromaOffsetStruct locations[1] = { C2ChromaOffsetStruct::ITU_YUV_420_0() };
     std::shared_ptr<C2StreamColorInfo::output> defaultColorInfo =

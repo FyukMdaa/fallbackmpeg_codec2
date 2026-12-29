@@ -25,7 +25,7 @@
 #include "C2FFMPEGVideoDecodeInterface.h"
 
 #include "C2FFMPEGComponentStore.h"
-#include "generated/CodecRegistry.h"
+#include "CodecRegistry.h"
 
 namespace android {
 

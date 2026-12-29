@@ -39,7 +39,7 @@ C2FFMPEGAudioDecodeInterface::C2FFMPEGAudioDecodeInterface(
     noTimeStretch();
     setDerivedInstance(this);
 
-#include "generated/AudioInterface.inc"
+#include "AudioInterface.inc"
 
 }
 

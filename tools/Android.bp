@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+
+python_binary_host {
+    name: "fallbackmpeg_registry_generator",
+    main: "generate_registry.py",
+    srcs: [
+        "generate_registry.py",
+        "interface_codegen.py",
+        "device_policy.py",
+    ],
+}

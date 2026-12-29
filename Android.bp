@@ -3,9 +3,68 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+soong_config_module_type {
+    name: "fallbackmpeg_policy_filegroup",
+    module_type: "filegroup",
+    config_namespace: "fallbackmpeg",
+    value_variables: ["policy"],
+    properties: ["srcs"],
+}
+
+fallbackmpeg_policy_filegroup {
+    name: "fallbackmpeg_selected_policy",
+    soong_config_variables: {
+        policy: {
+            srcs: ["%s"],
+            conditions_default: {
+                srcs: ["config/default_policy.json"],
+            },
+        },
+    },
+}
+
+genrule {
+    name: "fallbackmpeg_generated_headers",
+    tools: ["fallbackmpeg_registry_generator"],
+    srcs: [
+        "config/codecs.json",
+        ":fallbackmpeg_selected_policy",
+    ],
+    out: [
+        "CodecRegistry.h",
+        "VideoInterface.inc",
+        "AudioInterface.inc",
+    ],
+    export_include_dirs: ["."],
+    cmd: "$(location fallbackmpeg_registry_generator)" +
+         " --registry $(location config/codecs.json)" +
+         " --policy $(location :fallbackmpeg_selected_policy)" +
+         " --out-dir $(genDir) --emit headers",
+}
+
+genrule {
+    name: "fallbackmpeg_generated_xml",
+    tools: ["fallbackmpeg_registry_generator"],
+    srcs: [
+        "config/codecs.json",
+        ":fallbackmpeg_selected_policy",
+    ],
+    out: ["media_codecs_ffmpeg_c2.xml"],
+    cmd: "$(location fallbackmpeg_registry_generator)" +
+         " --registry $(location config/codecs.json)" +
+         " --policy $(location :fallbackmpeg_selected_policy)" +
+         " --out-dir $(genDir) --emit xml",
+}
+
 cc_binary {
     name: "android.hardware.media.c2-service-ffmpeg",
     relative_install_path: "hw",
+
+    generated_headers: [
+        "fallbackmpeg_generated_headers",
+    ],
+
+    local_include_dirs: ["."],
     vendor: true,
     compile_multilib: "64",
 
@@ -69,7 +128,7 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "media_codecs_ffmpeg_c2.xml",
-    src: "config/media_codecs_ffmpeg_c2.xml",
-    filename_from_src: true,
+    src: ":fallbackmpeg_generated_xml",
+    filename: "media_codecs_ffmpeg_c2.xml",
     vendor: true,
 }
